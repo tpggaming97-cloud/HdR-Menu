@@ -1,13 +1,13 @@
 # HdR Menu
 
-Addon pentru WoW Forever. Versiunea curentă: **7.35**
+Addon pentru WoW Forever. Versiunea curentă: **7.36**
 
 ## [⬇️ Descarcă HdR.zip](https://github.com/tpggaming97-cloud/HdR-Menu/raw/main/HdR.zip)
 
 ## Instalare
 
 1. Închide jocul.
-2. Extrage folderul `HdRMage` din arhivă în `World of Warcraft\_forever_\Interface\AddOns\` (la update, suprascrie-l; setările se păstrează).
+2. Extrage folderul `HdR` din arhivă în `World of Warcraft\_forever_\Interface\AddOns\` (la update, suprascrie-l; setările se păstrează).
 3. Pornește jocul. Meniul se deschide cu **F3** sau `/hdr`.
 
 ## Ce mai trebuie
