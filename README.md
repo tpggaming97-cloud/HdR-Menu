@@ -1,6 +1,6 @@
 # HdR Menu
 
-Addon pentru WoW Forever. Versiunea curentă: **8.0.1**
+Addon pentru WoW Forever. Versiunea curentă: **8.0.3**
 
 ## [⬇️ Descarcă HdR.zip](https://github.com/tpggaming97-cloud/HdR-Menu/raw/main/HdR.zip)
 
@@ -9,6 +9,11 @@ Addon pentru WoW Forever. Versiunea curentă: **8.0.1**
 1. Închide jocul.
 2. Extrage folderul `HdR` din arhivă în `World of Warcraft\_forever_\Interface\AddOns\` (la update, suprascrie-l; setările se păstrează).
 3. Pornește jocul. Meniul se deschide cu **F3** sau `/hdr`.
+
+## Nou în 8.0.3
+
+- Repară spell-ul greșit lansat de pe barele 2-8 din pagina Action Bars.
+- Setări pentru mărimea textului și prescurtarea tastelor pe aceste bare.
 
 ## Nou în 8.0.1
 
