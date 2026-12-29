@@ -1,6 +1,6 @@
 # HdR Menu
 
-Addon pentru WoW Forever. Versiunea curentă: **8.0**
+Addon pentru WoW Forever. Versiunea curentă: **8.0.1**
 
 ## [⬇️ Descarcă HdR.zip](https://github.com/tpggaming97-cloud/HdR-Menu/raw/main/HdR.zip)
 
@@ -10,9 +10,15 @@ Addon pentru WoW Forever. Versiunea curentă: **8.0**
 2. Extrage folderul `HdR` din arhivă în `World of Warcraft\_forever_\Interface\AddOns\` (la update, suprascrie-l; setările se păstrează).
 3. Pornește jocul. Meniul se deschide cu **F3** sau `/hdr`.
 
-## Ce e în 8.0
+## Nou în 8.0.1
 
-- Profiluri (HaddeR, Vacalunelu, Dadbot), fiecare cu setările lui.
+- Pagină **Action Bars**: bare proprii HdR (număr de butoane, pe rând, orientare, mărime, border), cu designul exportat sau cel standard Blizzard. Nu cer Daylight UI.
+- La o instalare nouă totul e oprit și niciun profil nu e selectat.
+- Rândurile de setări se luminează la hover.
+
+## Ce e în HdR Menu
+
+- Profiluri (HaddeR, Vacalunelu, Dadbod), fiecare cu setările lui.
 - Module: Armory și Gear Planner, Dungeons & Raids, Library Books, Professions, Talent Trees, Hunter Pets.
 - Integrări: Auctionator, Cheap Upgrades, Disenchantry, Fast Enchant, Layer Swap, ProfPlanner.
 - UI nou: Home cu carduri de profil, butoane cu iconițe, panouri de info, căutare în setări, personalizare.
