@@ -1,6 +1,8 @@
 # HdR Menu
 
-Addon pentru WoW Forever. Versiunea curentă: **9.1.0 BETA**
+![v9.1.0 BETA - Updated on: 1st January 2027](docs/version.svg)
+
+Addon pentru WoW Forever.
 
 ## [⬇️ Descarcă HdR.zip](https://github.com/tpggaming97-cloud/HdR-Menu/raw/main/HdR.zip)
 
