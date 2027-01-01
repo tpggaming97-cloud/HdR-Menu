@@ -1,0 +1,42 @@
+name: Discord update alert
+
+# Posts on Discord when the addon version changes on main.
+# "Run workflow" in the Actions tab posts the current version, as a test.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Send Discord message
+        shell: bash
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          ADDON: HdR Menu
+          URL: https://github.com/tpggaming97-cloud/HdR-Menu/raw/main/HdR.zip
+        run: |
+          version_at() {
+            git show "$1:HdR.zip" > /tmp/addon.zip; unzip -p /tmp/addon.zip HdR/HdR.toc | tr -d '\r' | sed -n 's/^## Version: *//p' | head -n 1
+          }
+          new=$(version_at HEAD)
+          if [ -z "$new" ]; then echo "::error::No version found in the .toc"; exit 1; fi
+          if [ "$EVENT" = push ]; then
+            git fetch -q --depth=1 origin "$BEFORE"
+            old=$(version_at "$BEFORE")
+            echo "Version: $old -> $new"
+            if [ "$old" = "$new" ]; then echo "Same version, no message."; exit 0; fi
+          fi
+          if [ -z "$WEBHOOK" ]; then echo "::error::Add the DISCORD_WEBHOOK secret in Settings > Secrets and variables > Actions"; exit 1; fi
+          jq -n --arg addon "$ADDON" --arg version "$new" --arg url "$URL" \
+            '{content: "**\($addon)** has been updated to **\($version)** - click here to download the updated version: \($url)", allowed_mentions: {parse: []}}' \
+            | curl --fail-with-body -sS -H "Content-Type: application/json" -d @- "$WEBHOOK"
+          echo "Message sent for $new"
