@@ -1,7 +1,9 @@
 name: Discord update alert
 
 # When the addon version changes on main: updates the banner in the README
-# (docs/version.svg, version and date), then posts on Discord.
+# (docs/version.svg, version and date), then posts on Discord and deletes the
+# previous message, so the channel keeps only the latest one. The id of that
+# message is remembered in the git ref refs/discord/last.
 # "Run workflow" in the Actions tab posts the current version, as a test.
 on:
   push:
@@ -86,7 +88,22 @@ jobs:
           URL: https://github.com/tpggaming97-cloud/HdR-Menu/raw/main/HdR.zip
         run: |
           if [ -z "$WEBHOOK" ]; then echo "::error::Add the DISCORD_WEBHOOK secret in Settings > Secrets and variables > Actions"; exit 1; fi
-          jq -n --arg addon "$ADDON" --arg version "$VERSION" --arg url "$URL" \
+          id=$(jq -n --arg addon "$ADDON" --arg version "$VERSION" --arg url "$URL" \
             '{content: "**\($addon)** has been updated to **\($version)** - click here to download the updated version: \($url)", allowed_mentions: {parse: []}}' \
-            | curl --fail-with-body -sS -H "Content-Type: application/json" -d @- "$WEBHOOK"
+            | curl --fail-with-body -sS -H "Content-Type: application/json" -d @- "$WEBHOOK?wait=true" | jq -r .id)
           echo "Message sent for $VERSION"
+
+          old=""
+          if git fetch -q --depth=1 origin refs/discord/last 2>/dev/null; then old=$(git log -1 --format=%s FETCH_HEAD); fi
+          if [[ "$old" =~ ^[0-9]+$ ]]; then
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -X DELETE "$WEBHOOK/messages/$old" || true)
+            case "$code" in
+              204) echo "Previous message deleted." ;;
+              404) echo "Previous message was already gone." ;;
+              *) echo "::warning::Could not delete the previous message (HTTP $code)" ;;
+            esac
+          fi
+          if [[ "$id" =~ ^[0-9]+$ ]]; then
+            note=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit-tree -m "$id" "$(git mktree </dev/null)")
+            git push -q -f origin "$note:refs/discord/last" || echo "::warning::Could not remember the message, the next update will not delete it"
+          fi
