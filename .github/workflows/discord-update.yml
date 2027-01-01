@@ -1,6 +1,7 @@
 name: Discord update alert
 
-# Posts on Discord when the addon version changes on main.
+# When the addon version changes on main: updates the banner in the README
+# (docs/version.svg, version and date), then posts on Discord.
 # "Run workflow" in the Actions tab posts the current version, as a test.
 on:
   push:
@@ -8,35 +9,84 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Send Discord message
+      - name: Check the version
+        id: check
         shell: bash
         env:
-          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
-          ADDON: HdR Menu
-          URL: https://github.com/tpggaming97-cloud/HdR-Menu/raw/main/HdR.zip
         run: |
           version_at() {
             git show "$1:HdR.zip" > /tmp/addon.zip; unzip -p /tmp/addon.zip HdR/HdR.toc | tr -d '\r' | sed -n 's/^## Version: *//p' | head -n 1
           }
           new=$(version_at HEAD)
           if [ -z "$new" ]; then echo "::error::No version found in the .toc"; exit 1; fi
+          changed=false
           if [ "$EVENT" = push ]; then
             git fetch -q --depth=1 origin "$BEFORE"
             old=$(version_at "$BEFORE")
             echo "Version: $old -> $new"
-            if [ "$old" = "$new" ]; then echo "Same version, no message."; exit 0; fi
+            if [ "$old" != "$new" ]; then changed=true; fi
           fi
+          echo "version=$new" >> "$GITHUB_OUTPUT"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+      - name: Update the banner
+        if: steps.check.outputs.changed == 'true'
+        continue-on-error: true
+        shell: bash
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import datetime, os, re, zoneinfo
+          from xml.sax.saxutils import escape
+          v = "v" + os.environ["VERSION"]
+          d = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Bucharest"))
+          end = "th" if 11 <= d.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(d.day % 10, "th")
+          date = f"Updated on: {d.day}{end} {d:%B %Y}"
+          x = escape(v, {'"': "&quot;"})
+          svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="440" height="40" viewBox="0 0 440 40" role="img" aria-label="{x}, {date}">
+          <rect width="440" height="40" rx="8" fill="#131417"/>
+          <path d="M8 0H118V40H8A8 8 0 0 1 0 32V8A8 8 0 0 1 8 0Z" fill="#F2A154"/>
+          <g font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600">
+          <text x="59" y="26" text-anchor="middle" textLength="{min(102, 8 * len(v) + 10)}" lengthAdjust="spacingAndGlyphs" fill="#1D1206">{x}</text>
+          <text x="279" y="26" text-anchor="middle" textLength="{min(300, 10 * len(date) + 2)}" lengthAdjust="spacingAndGlyphs" fill="#F2A154">{date}</text>
+          </g></svg>
+          """
+          open("docs/version.svg", "w", newline="\n").write(svg)
+          t = open("README.md", newline="").read()
+          alt = re.sub(r"[\[\]]", "", f"{v} - {date}")
+          t, n = re.subn(r"!\[[^\]]*\]\(docs/version\.svg\)", lambda m: f"![{alt}](docs/version.svg)", t)
+          if n != 1:
+              raise SystemExit("::error::Banner not found in README.md")
+          open("README.md", "w", newline="").write(t)
+          PY
+          git add README.md docs/version.svg
+          if git diff --cached --quiet; then echo "Banner already up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Banner: v$VERSION"
+          git push -q origin HEAD:main
+
+      - name: Send Discord message
+        if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          VERSION: ${{ steps.check.outputs.version }}
+          ADDON: HdR Menu
+          URL: https://github.com/tpggaming97-cloud/HdR-Menu/raw/main/HdR.zip
+        run: |
           if [ -z "$WEBHOOK" ]; then echo "::error::Add the DISCORD_WEBHOOK secret in Settings > Secrets and variables > Actions"; exit 1; fi
-          jq -n --arg addon "$ADDON" --arg version "$new" --arg url "$URL" \
+          jq -n --arg addon "$ADDON" --arg version "$VERSION" --arg url "$URL" \
             '{content: "**\($addon)** has been updated to **\($version)** - click here to download the updated version: \($url)", allowed_mentions: {parse: []}}' \
             | curl --fail-with-body -sS -H "Content-Type: application/json" -d @- "$WEBHOOK"
-          echo "Message sent for $new"
+          echo "Message sent for $VERSION"
