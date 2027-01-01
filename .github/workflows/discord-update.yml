@@ -86,11 +86,32 @@ jobs:
           VERSION: ${{ steps.check.outputs.version }}
           ADDON: HdR Menu
           URL: https://github.com/tpggaming97-cloud/HdR-Menu/raw/main/HdR.zip
+          CARD: 'docs/discord/Poppins-Bold.ttf #1A0B04 #F08A35'
         run: |
           if [ -z "$WEBHOOK" ]; then echo "::error::Add the DISCORD_WEBHOOK secret in Settings > Secrets and variables > Actions"; exit 1; fi
-          id=$(jq -n --arg addon "$ADDON" --arg version "$VERSION" --arg url "$URL" \
-            '{content: "**\($addon)** has been updated to **\($version)** - click here to download the updated version: \($url)", allowed_mentions: {parse: []}}' \
-            | curl --fail-with-body -sS -H "Content-Type: application/json" -d @- "$WEBHOOK?wait=true" | jq -r .id)
+          text="**$ADDON** has been updated to **$VERSION**"
+          link="[Click here to download the updated version](<$URL>)"
+          plain=$(jq -n --arg c "$text"$'\n'"$link" '{content: $c, allowed_mentions: {parse: []}}')
+          nice=$(jq -n --arg c "$text" --arg label "Download $ADDON $VERSION" --arg url "$URL" \
+            '{content: $c, allowed_mentions: {parse: []}, components: [{type: 1, components: [{type: 2, style: 5, label: $label[0:80], url: $url}]}]}')
+
+          card=()
+          if python3 -m pip install -q --break-system-packages pillow && python3 docs/discord/card.py $CARD "$VERSION" /tmp/card.png; then
+            card=(-F "files[0]=@/tmp/card.png;filename=update.png;type=image/png")
+          else
+            echo "::warning::Could not draw the card, sending the message without it"
+          fi
+
+          if reply=$(curl --fail-with-body -sS --form-string "payload_json=$nice" "${card[@]}" "$WEBHOOK?wait=true&with_components=true"); then
+            id=$(jq -r .id <<<"$reply")
+            if [ "$(jq '.components | length' <<<"$reply")" = 0 ]; then
+              echo "::warning::Discord left out the button, adding the link as text"
+              curl --fail-with-body -sS -o /dev/null -X PATCH -H "Content-Type: application/json" -d "$plain" "$WEBHOOK/messages/$id"
+            fi
+          else
+            echo "::warning::Discord refused the card message, sending plain text: $reply"
+            id=$(curl --fail-with-body -sS -H "Content-Type: application/json" -d "$plain" "$WEBHOOK?wait=true" | jq -r .id)
+          fi
           echo "Message sent for $VERSION"
 
           old=""
