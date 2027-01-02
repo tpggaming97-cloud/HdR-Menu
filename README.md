@@ -17,36 +17,36 @@ Addon pentru WoW Forever.
 
 **HdR Menu**
 
-- **9.1.0 BETA**: temă portocalie, XP Bar cu 18 design-uri, Micro Menu, Bag Bar, OneBag, Action Bars pe fiecare caracter, filtru de upgrade-uri la Professions
-- **9.0**: design complet nou pentru F3, logo Spark
-- **8.9**: module mari încărcate doar la nevoie, alertă „Ammo is low”, item level lângă Gear Score
-- **8.7 - 8.8**: Preview direct pe ecran, Ammo refăcut, mutare liberă cu mouse-ul, în meniu apar doar modulele din profilul tău
-- **8.6**: setări salvate pe fiecare caracter, profilul Custom, orice modul în orice profil
-- **8.5**: Upgrades cu priorități de stats și preț maxim
-- **8.4**: consum mai mic de memorie
-- **8.3**: butonul Request Stop se poate muta
-- **8.2**: editor pentru numele zonelor de pe hartă, meniu ESC nou
-- **8.1**: Auction House mai lat cu taburi noi, butoane „How to use”
-- **8.0.4 - 8.0.24**: Shopping List, Mage Procs (de Pedro), Up% și Upgrades în Auction House, nume și nivel de zone pe hartă
-- **8.0.1 - 8.0.3**: pagina Action Bars cu bare proprii
-- **8.0**: prima versiune mare pe GitHub, cu tot ce s-a adunat în 7.99
+- **0.9.1.0 BETA**: temă portocalie, XP Bar cu 18 design-uri, Micro Menu, Bag Bar, OneBag, Action Bars pe fiecare caracter, filtru de upgrade-uri la Professions
+- **0.9.0**: design complet nou pentru F3, logo Spark
+- **0.8.9**: module mari încărcate doar la nevoie, alertă „Ammo is low”, item level lângă Gear Score
+- **0.8.7 - 0.8.8**: Preview direct pe ecran, Ammo refăcut, mutare liberă cu mouse-ul, în meniu apar doar modulele din profilul tău
+- **0.8.6**: setări salvate pe fiecare caracter, profilul Custom, orice modul în orice profil
+- **0.8.5**: Upgrades cu priorități de stats și preț maxim
+- **0.8.4**: consum mai mic de memorie
+- **0.8.3**: butonul Request Stop se poate muta
+- **0.8.2**: editor pentru numele zonelor de pe hartă, meniu ESC nou
+- **0.8.1**: Auction House mai lat cu taburi noi, butoane „How to use”
+- **0.8.0.4 - 0.8.0.24**: Shopping List, Mage Procs (de Pedro), Up% și Upgrades în Auction House, nume și nivel de zone pe hartă
+- **0.8.0.1 - 0.8.0.3**: pagina Action Bars cu bare proprii
+- **0.8.0**: prima versiune mare pe GitHub, cu tot ce s-a adunat în 0.7.99
 
 **HdR**
 
-- **7.99**: Armory și Gear Planner, Dungeons & Raids, Professions, Talent Trees, Library Books, Hunter Pets, Gear Score, căutare în setări, Home nou
-- **7.50 - 7.98**: setări pentru vendor, questuri, chat și loot, personalizare cu teme și fonturi, Growl Reminder și Ammo pentru hunter
-- **7.31 - 7.42**: profiluri, prima versiune pe GitHub (7.35)
-- **7.16 - 7.30**: Quest Markers, Item Compare, hartă care se mută, sunet la Curse
-- **7.0 - 7.15**: Layer Swap, ProfPlanner, meniu ESC, buton la minimap
-- **6.0**: color picker propriu, Fast Enchant inclus
-- **5.0**: fereastră nouă cu Home, tasta F3, numele devine HdR
+- **0.7.99**: Armory și Gear Planner, Dungeons & Raids, Professions, Talent Trees, Library Books, Hunter Pets, Gear Score, căutare în setări, Home nou
+- **0.7.50 - 0.7.98**: setări pentru vendor, questuri, chat și loot, personalizare cu teme și fonturi, Growl Reminder și Ammo pentru hunter
+- **0.7.31 - 0.7.42**: profiluri, prima versiune pe GitHub (0.7.35)
+- **0.7.16 - 0.7.30**: Quest Markers, Item Compare, hartă care se mută, sunet la Curse
+- **0.7.0 - 0.7.15**: Layer Swap, ProfPlanner, meniu ESC, buton la minimap
+- **0.6.0**: color picker propriu, Fast Enchant inclus
+- **0.5.0**: fereastră nouă cu Home, tasta F3, numele devine HdR
 
 **HdR Mage**
 
-- **4.0 - 4.11**: module ON/OFF, Ping, Slow Fall, Auction House, Curse pentru Party și Raid
-- **Înainte de 4.0**: MageDraw și MageCurse unite într-un singur addon, Keybinds
-- **MageCurse 1 - 2**: marcaj pe aliații cu curse
-- **MageDraw 1.0 - 1.1**: primul addon, meniuri Teleport pe F1 și Portals pe F2
+- **0.4.0 - 0.4.11**: module ON/OFF, Ping, Slow Fall, Auction House, Curse pentru Party și Raid
+- **Înainte de 0.4.0**: MageDraw și MageCurse unite într-un singur addon, Keybinds
+- **MageCurse 0.1 - 0.2**: marcaj pe aliații cu curse
+- **MageDraw 0.1.0 - 0.1.1**: primul addon, meniuri Teleport pe F1 și Portals pe F2
 
 ## Ce e în HdR Menu
 
