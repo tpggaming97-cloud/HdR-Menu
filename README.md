@@ -1,6 +1,6 @@
 # HdR Menu
 
-![v9.1.0 BETA - Updated on: 1st January 2027](docs/version.svg)
+![v0.9.1.0 BETA - Updated on: 2nd January 2027](docs/version.svg)
 
 Addon pentru WoW Forever.
 

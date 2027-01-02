@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="40" viewBox="0 0 440 40" role="img" aria-label="v9.1.0 BETA, Updated on: 1st January 2027">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="40" viewBox="0 0 440 40" role="img" aria-label="v0.9.1.0 BETA, Updated on: 2nd January 2027">
 <rect width="440" height="40" rx="8" fill="#131417"/>
 <path d="M8 0H118V40H8A8 8 0 0 1 0 32V8A8 8 0 0 1 8 0Z" fill="#F2A154"/>
 <g font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600">
-<text x="59" y="26" text-anchor="middle" textLength="98" lengthAdjust="spacingAndGlyphs" fill="#1D1206">v9.1.0 BETA</text>
-<text x="279" y="26" text-anchor="middle" textLength="282" lengthAdjust="spacingAndGlyphs" fill="#F2A154">Updated on: 1st January 2027</text>
+<text x="59" y="26" text-anchor="middle" textLength="102" lengthAdjust="spacingAndGlyphs" fill="#1D1206">v0.9.1.0 BETA</text>
+<text x="279" y="26" text-anchor="middle" textLength="282" lengthAdjust="spacingAndGlyphs" fill="#F2A154">Updated on: 2nd January 2027</text>
 </g></svg>
