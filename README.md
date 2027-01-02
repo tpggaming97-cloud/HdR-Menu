@@ -49,5 +49,3 @@ Addon pentru WoW Forever.
 ## Credite
 
 Unele părți și date vin din alte proiecte (OneForAll, FastEnchant și altele). Licențele și atribuirile sunt în folderul addonului (`NOTICE.txt`, `LICENSE-*.txt`, `THIRD_PARTY-OneForAll.txt`).
-
-Mage Procs 2.0.0 este (c) 2026 Pedro, All Rights Reserved, inclus cu permisiunea lui scrisă (vezi `HdR/mageprocs/LICENSE.txt`).
